@@ -3,3 +3,15 @@
     src: url("../assets/fonts/Lora-Vazirmatn/Vazirmatn/Vazirmatn-VariableFont_wght.ttf") format(truetype) ;
     font-weight: 100 800;
 }
+
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.app-background{
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2DC8EA 0%, #33AADD 50%, #0B7DA1 100%);
+}
