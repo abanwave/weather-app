@@ -13,5 +13,12 @@ body{
     width: 100%;
     min-height: 100vh;
     overflow: hidden;
-    background: linear-gradient(180deg, #2DC8EA 0%, #33AADD 50%, #0B7DA1 100%);
+    background: darkgrey;
+    background: linear-gradient(180deg, #2DC8EA 0%, #33AADD 50%, #0B7DA1 100%); 
+}
+
+#current-temperature,
+#min-temperature,
+#max-temperature{
+    display: inline-block;
 }
