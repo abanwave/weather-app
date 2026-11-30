@@ -4,27 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather App</title>
-    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
     <script src="js/app.js" defer></script>
 </head>
 <body>
     <div class="app-background">
-        <main>
-            <div class="citySelector"></div>
+        <main class="main">
+            <div class="weather-toolbar">
+                <div class="city-selector"></div>
 
-            <div class="weatherDate"></div> 
+                <div class="weather-date"></div>                 
+            </div>
+            <div class="weather-content">
+                <section class="current-weather">
+                    <div class="cloud-logo"></div>
+                    <div class="weather-details">
+                        <div><span>°</span><span id="current-temperature">۱۴</span></div>
+                        <div><span id="weather-description">باران ملایم</span> </div>
+                        <div><span>°</span><span id="min-temperature">۱۷ حداقل</span></div>
+                        <div><span>°</span><span id="max-temperature">۲۱ حداکثر</span></div>                        
+                    </div>
+                </section>
 
-            <section class="curent-Weater">
-                <div><span>°</span><h1 id="current-temperature">۱۴</h1></div>
-                <div><h2 id="describe-temperature">باران ملایم</h2> </div>
-                <div><span>°</span><h3 id="min-temperature">۲۱ حداکثر</h3></div>
-                <div><span>°</span><h3 id="max-temperature">۱۷ حداقل</h3></div>
-            </section>
-
-            <section class="forecast">
-
-            </section>
+                <section class="forecast">
+                    
+                </section>                
+            </div>
         </main>
     </div>
 </body>
