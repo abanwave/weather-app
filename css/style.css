@@ -1,0 +1,106 @@
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../assets/fonts/Lora-Vazirmatn/Vazirmatn/Vazirmatn-VariableFont_wght.ttf") format(truetype) ;
+    font-weight: 100 800;
+}
+
+:root {
+            /*typography*/
+    --font-main: "Vazirmatn" , sans-serif;
+
+}
+
+
+body{
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);    
+}
+*{
+    box-sizing: border-box;
+}
+
+.main{
+    max-width: 1440px;
+    margin: 68px 58px ;
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+.weather-toolbar{
+    display: flex;
+    justify-content: space-between;
+}
+
+.weather-content{
+    display: flex;
+    justify-content:space-between;
+    gap: 60px;    
+}
+
+.current-weather{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 400px;
+    height: 417px;
+}
+
+.weather-details{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;   
+    color: #FFFFFF;
+}
+
+.cloud-logo{
+    width: 280px;
+    height: 280px;
+}
+.cloud-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.forecast{
+    width: 864px;
+    height: 448px;
+}
+
+.app-background{
+background-image:
+    url("../assets/waves.png"),
+    linear-gradient(180deg, #0B7DA1 0%, #33AADD 50%, #2DC8EA 100%);
+
+background-repeat: no-repeat;
+background-position: center bottom;
+background-size: 100% auto, cover;
+min-height: 100vh;
+display: flow-root;
+}
+
+
+.weather-toolbar {
+    min-height: 50px;
+}
+
+#weather-description {
+    font-size: 20px;
+}
+
+.temperature-range {
+    display: flex;
+    gap: 24px;
+}
+
+.current-temperatures{
+    font-size: 36px;
+    font-weight: 700;
+}
+.temperature-range > div:has(#min-temperature) {
+    opacity: 0.7;
+}

@@ -4,13 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather App</title>
+    <link rel="stylesheet" href="./css/reset.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/app.js" defer></script>
 </head>
 <body>
-    <main>
-        <h1 id="title">اپلیکیشن آب‌وهوا</h1>
-        <p id="message">در حال آماده‌سازی...</p>
-    </main>
+    <div class="app-background">
+        <main class="main">
+            <div class="weather-toolbar">
+                <div class="city-selector"></div>
+                <div class="weather-date"></div>                 
+            </div>
+            <div class="weather-content">
+                <section class="current-weather">
+                    <div class="cloud-logo">
+                        <div class="cloud-logo">
+                            <img src="assets/weather-rain.png" alt="ابر و خورشید همراه باران">
+                        </div>
+                    </div>
+                    <div class="weather-details">
+                        <div class="current-temperatures"><span id="current-temperature">۱۴</span><span>°</span></div>
+                        <div><span id="weather-description">باران ملایم</span> </div>
+                        <div class="temperature-range">
+                            <div><span> حداکثر</span><span>°</span><span id="max-temperature">۲۱</span></div>                              
+                            <div><span> حداقل</span><span>°</span><span id="min-temperature">۱۷</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="forecast">
+                    
+                </section>                
+            </div>
+        </main>
+    </div>
 </body>
 </html>
