@@ -72,15 +72,35 @@ body{
 }
 
 .app-background{
-    width: 100%;
-    min-height: 100vh;
-    overflow: hidden;
-    background: darkgrey;
-    background: linear-gradient(180deg, #2DC8EA 0%, #33AADD 50%, #0B7DA1 100%); 
+background-image:
+    url("../assets/waves.png"),
+    linear-gradient(180deg, #0B7DA1 0%, #33AADD 50%, #2DC8EA 100%);
+
+background-repeat: no-repeat;
+background-position: center bottom;
+background-size: 100% auto, cover;
+min-height: 100vh;
+display: flow-root;
 }
 
-#current-temperature,
-#min-temperature,
-#max-temperature{
-    display: inline-block;
+
+.weather-toolbar {
+    min-height: 50px;
+}
+
+#weather-description {
+    font-size: 20px;
+}
+
+.temperature-range {
+    display: flex;
+    gap: 24px;
+}
+
+.current-temperatures{
+    font-size: 36px;
+    font-weight: 700;
+}
+.temperature-range > div:has(#min-temperature) {
+    opacity: 0.7;
 }
