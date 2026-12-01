@@ -60,6 +60,11 @@ body{
     width: 280px;
     height: 280px;
 }
+.cloud-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 
 .forecast{
     width: 864px;
