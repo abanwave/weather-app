@@ -1,12 +1,8 @@
-console.log("به اپلیکیشن آب‌وهوا خوش آمدید!");
-console.log("فایل جاوااسکریپت با موفقیت به HTML متصل شد.");
-/*const title = document.querySelector("#title");
-title.textContent = "Weather App";*/
 const weater ={
-    temperatur:22,
-    description: "آفتابی",
-    minimum: 3,
-    maximum :38
+    temperatur:14,
+    description: "باران ملایم",
+    minimum: 17,
+    maximum :21
 };
 
 function renderCurrent (data) {
