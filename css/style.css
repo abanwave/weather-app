@@ -1,6 +1,6 @@
 @font-face {
     font-family: "Vazirmatn";
-    src: url("../assets/fonts/Lora-Vazirmatn/Vazirmatn/Vazirmatn-VariableFont_wght.ttf") format(truetype) ;
+    src: url("../assets/fonts/Vazirmatn/Vazirmatn-VariableFont_wght.ttf") format("truetype");
     font-weight: 100 800;
 }
 
