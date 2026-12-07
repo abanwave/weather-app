@@ -7,6 +7,24 @@
 :root {
             /*typography*/
     --font-main: "Vazirmatn" , sans-serif;
+    --color-card-text: #FFFFFF;
+    --image-background-waves-day: url("../assets/waves.png");
+    --gradient-day: linear-gradient(
+        180deg,
+        #0B7DA1 0%,
+        #33AADD 50%,
+        #2DC8EA 100%
+        );    
+    /* Font weights */
+    --font-weight-title: 700;
+    --font-weight-section: 500;
+    --font-weight-paragraph: 400;
+    /* Spacing */
+    --space-base: 8px;
+    --space-second: 16px;
+    --space-third: 24px;
+    --space-fourth: 32px;
+    --space-fifth: 40px;
 
 }
 
@@ -53,7 +71,8 @@ body{
     align-items: center;
     justify-content: center;
     gap: 12px;   
-    color: #FFFFFF;
+    color: var(--color-card-text);
+
 }
 
 .cloud-logo{
@@ -72,15 +91,14 @@ body{
 }
 
 .app-background{
-background-image:
-    url("../assets/waves.png"),
-    linear-gradient(180deg, #0B7DA1 0%, #33AADD 50%, #2DC8EA 100%);
-
-background-repeat: no-repeat;
-background-position: center bottom;
-background-size: 100% auto, cover;
-min-height: 100vh;
-display: flow-root;
+    background-image:
+    var(--image-background-waves-day),
+    var(--gradient-day);
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% auto, cover;
+    min-height: 100vh;
+    display: flow-root;
 }
 
 
