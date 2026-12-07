@@ -51,7 +51,7 @@ body{
     justify-content: space-between;
 }
 
-.weather-content{
+.weather-app__content{
     display: flex;
     justify-content:space-between;
     gap: 60px;    
@@ -90,7 +90,7 @@ body{
     height: 448px;
 }
 
-.app-background{
+.weather-app{
     background-image:
     var(--image-background-waves-day),
     var(--gradient-day);
