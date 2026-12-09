@@ -12,28 +12,95 @@
     <div class="weather-app">
         <main class="main">
             <div class="weather-toolbar">
-                <div class="city-selector"></div>
-                <div class="weather-toolbar__date"></div>                 
+                <div class="city-selector">
+                    <div class="city-selector__field">
+                        <img src="./assets/location.svg" alt="location-icon">
+                        <input type="search" 
+                            name="city-search"
+                            id="city-search"
+                            class="city-search"
+                            value="تهران، تهران"
+                            placeholder="جستجوی شهر"
+                        >
+                    </div>                        
+                    </div>
+                <div class="weather-toolbar__date">
+                    <span class="current-date-card" id="current-date-card">سه‌شنبه ۱۴ شهریور</span>
+                </div>                 
             </div>
             <div class="weather-app__content">
                 <section class="current-weather">
                     <div class="cloud-logo">
-                        <div class="cloud-logo">
-                            <img src="assets/weather-rain.png" alt="ابر و خورشید همراه باران">
-                        </div>
+                        <img src="assets/weather-rain.png" alt="ابر و خورشید همراه باران">
                     </div>
                     <div class="weather-details">
                         <div class="current-temperatures"><span id="current-temperature">۱۴</span><span>°</span></div>
                         <div><span id="weather-description">باران ملایم</span> </div>
                         <div class="temperature-range">
-                            <div><span> حداکثر</span><span>°</span><span id="max-temperature">۲۱</span></div>                              
-                            <div><span> حداقل</span><span>°</span><span id="min-temperature">۱۷</span></div>
+                            <div><span id="max-temperature">۲۱</span><span>°</span><span> حداکثر</span></div>                              
+                            <div><span id="min-temperature">۱۷</span><span>°</span><span> حداقل</span></div>
                         </div>
                     </div>
                 </section>
 
                 <section class="forecast">
-                    
+                    <div class="forecast__card">
+                        <table class="forecast__table">
+                            <caption class="forecast__title">
+                                <img class="forecast__calendar-img" src="./assets/calendar.svg" alt="table-calender">
+                                پیش‌بینی روزهای آینده</caption> 
+                            <tbody class="forecast__table-body" id="forecast-list">
+                                <tr class="forecast__table-row">
+                                    <td >چهار شنبه</td>
+                                    <td>
+                                        <img class="forecast__cloud-img" src="./assets/Cloud-little-rain.svg" alt="باران ریز">
+                                    </td>
+                                    <td><span>۱۸</span><span>°</span><span> حداکثر</span></td>
+                                    <td><span>۱۱</span><span>°</span><span> حداقل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>پنج شنبه</td>
+                                    <td>
+                                        <img class="forecast__cloud-img" src="./assets/Cloud-mid-rain.svg" alt="باران متوسط">
+                                    </td>
+                                    <td><span>۱۵</span><span>°</span><span> حداکثر</span></td>
+                                    <td><span>۱۰</span><span>°</span><span> حداقل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>جمعه</td>
+                                    <td>
+                                        <img class="forecast__cloud-img" src="./assets/Cloud-3-zap.svg" alt="رعدوبرق">
+                                    </td>
+                                    <td><span>۱۲</span><span>°</span><span> حداکثر</span></td>
+                                    <td><span>۷</span><span>°</span><span> حداقل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>شنبه</td>
+                                    <td>
+                                        <img class="forecast__cloud-img" src="./assets/Cloud-angled-rain.svg" alt="باران مورب">
+                                    </td>
+                                    <td><span>۹</span><span>°</span><span> حداکثر</span></td>
+                                    <td><span>۵</span><span>°</span><span> حداقل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>یکشنبه</td>
+                                    <td>
+                                        <img class="forecast__cloud-img" src="./assets/Sun-cloud-mid-rain.svg" alt="نیمه‌ابری همراه باران">
+                                    </td>
+                                    <td><span>۱۴</span><span>°</span><span> حداکثر</span></td>
+                                    <td><span>۱۱</span><span>°</span><span> حداقل</span></td>
+                                </tr>
+                                <tr>
+                                    <td>دوشنبه</td>
+                                    <td>
+                                        <img class="forecast__cloud-img" src="./assets/Sun-cloud-hailstone.svg" alt="نیمه‌ابری همراه تگرگ">
+                                    </td>
+                                    <td><span>۲۴</span><span>°</span><span> حداکثر</span></td>
+                                    <td><span>۱۷</span><span>°</span><span> حداقل</span></td>
+                                </tr>                                                                                                                               
+                            </tbody>
+                        </table>
+                    </div>
                 </section>                
             </div>
         </main>
