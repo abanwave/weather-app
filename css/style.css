@@ -250,4 +250,6 @@ body{
 
 .city-list-class button:hover {
     background-color: #33AEDF0D; 
+    width: 100%;
+    text-align: right;
 }
