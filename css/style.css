@@ -248,3 +248,6 @@ body{
     background: transparent;
 }
 
+.city-list-class button:hover {
+    background-color: #33AEDF0D; 
+}

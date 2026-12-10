@@ -1,10 +1,4 @@
-const weater ={
-    temperatur:14,
-    description: "باران ملایم",
-    minimum: 17,
-    maximum :21,
-    icon:"./assets/weather-rain.png"
-};
+
 /*--city selection and update current weather--*/
 const cityList = document.querySelector("#city-list");
 const  tehranButton = document.querySelector("#city-tehran")
@@ -101,7 +95,7 @@ const shirazForecast = [
   {
     day: "پنج شنبه",
     icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "آفتابی",
+    description: "نیمه‌ابری همراه باران",
     minimum: 16,
     maximum: 29
   },
@@ -115,14 +109,14 @@ const shirazForecast = [
   {
     day: "شنبه",
     icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "آفتابی",
+    description: "نیمه‌ابری همراه باران",
     minimum: 17,
     maximum: 30
   },
   {
     day: "یکشنبه",
     icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "آفتابی",
+    description: "نیمه‌ابری همراه باران",
     minimum: 18,
     maximum: 31
   },
@@ -174,6 +168,7 @@ function renderCurrent (data) {
     temperaturIcon.src = data.icon
     const temperaturElement =
         document.querySelector("#current-temperature");
+    temperaturIcon.alt = data.description;
     temperaturElement.textContent = data.temperatur.toLocaleString("fa-IR");
     const descriptionElemnt =
         document.querySelector("#weather-description")
