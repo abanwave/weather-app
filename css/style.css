@@ -218,3 +218,33 @@ body{
     padding: 0px;
     vertical-align: middle; 
 }
+
+
+.city-selector {
+  position: relative;
+}
+
+.fa-location-dot{
+    width: 24px;
+    height: 24px;
+}
+
+.city-list-class{
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+  background-color: white;
+  color: #333;
+  border-radius: 16px;
+  z-index: 2;
+}
+
+.city-list-class button {
+    border: none;
+    background: transparent;
+}
+
