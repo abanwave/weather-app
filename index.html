@@ -6,6 +6,7 @@
     <title>Weather App</title>
     <link rel="stylesheet" href="./css/reset.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css ">
     <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -14,7 +15,7 @@
             <div class="weather-toolbar">
                 <div class="city-selector">
                     <div class="city-selector__field">
-                        <img src="./assets/location.svg" alt="location-icon">
+                        <img  src="./assets/location.svg" alt="location-icon">
                         <input type="search" 
                             name="city-search"
                             id="city-search"
@@ -22,6 +23,20 @@
                             value="تهران، تهران"
                             placeholder="جستجوی شهر"
                         >
+                        <ul id="city-list" class="city-list-class" hidden>
+                            <li>
+                                <button type="button" id="city-tehran">
+                                <i class="fa-solid fa-location-dot" style="color: #33AEDF;"></i>
+                                <span>تهران</span>
+                                </button>
+                            </li>
+                            <li>
+                                <button type="button" id="city-shiraz">
+                                <i class="fa-solid fa-location-dot" style="color: #33AEDF;"></i>
+                                <span>شیراز</span>
+                                </button>                                
+                            </li>
+                        </ul>
                     </div>                        
                     </div>
                 <div class="weather-toolbar__date">
@@ -31,7 +46,7 @@
             <div class="weather-app__content">
                 <section class="current-weather">
                     <div class="cloud-logo">
-                        <img src="assets/weather-rain.png" alt="ابر و خورشید همراه باران">
+                        <img id="main-weather-icon" src="assets/weather-rain.png" alt="ابر و خورشید همراه باران">
                     </div>
                     <div class="weather-details">
                         <div class="current-temperatures"><span id="current-temperature">۱۴</span><span>°</span></div>
