@@ -5,7 +5,6 @@ const  tehranButton = document.querySelector("#city-tehran")
 const shirazButton = document.querySelector("#city-shiraz")
 const citysearch = document.querySelector("#city-search");
 citysearch.addEventListener("click", function () {
-  console.log("روی کادر شهر کلیک شد");
   cityList.hidden = false;
 });
 tehranButton.addEventListener("click", function () {
@@ -158,7 +157,71 @@ for (const item of forecast) {
     
 } }
 renderForecast(tehranForecast);
+/*---------weater Description&Icon--------------*/  
 
+const weatherConditions = [
+    { codes: [0, 1, 2], description: "صاف تا نیمه‌ابری", icon: "./assets/Sun-cloud-mid-rain.svg" },
+
+    { codes: [3, 45, 48], description: "ابری یا مه‌آلود", icon: "./assets/Cloud-little-rain.svg" },
+
+    { codes: [51, 53, 56, 61, 66, 80], description: "بارش سبک", icon: "./assets/Cloud-little-rain.svg" },
+
+    { codes: [55, 57, 63, 65, 67, 81, 82], description: "بارش متوسط تا شدید", icon: "./assets/Cloud-angled-rain.svg" },
+
+    { codes: [71, 73, 75, 77, 85, 86], description: "بارش برف", icon: "./assets/Sun-cloud-hailstone.svg" },
+
+    { codes: [95, 97], description: "رعد و برق", icon: "./assets/Cloud-3-zap.svg" },
+
+    { codes: [96, 99], description: "رعد و برق همراه تگرگ", icon: "./assets/Sun-cloud-hailstone.svg" }
+];
+
+function weatherCode(code) {
+    return weatherConditions.find(item => item.codes.includes(code)) 
+        ?? weatherConditions[1];
+}
+
+/*-----------longitude&latitude-------------*/
+const Geographia =[
+  {
+    city: "tehran",
+    longitude: 51.39,
+    latitude: 35.69,
+  },
+  {
+    city: "shiraz",
+    longitude: 52.58,
+    latitude: 29.59, 
+  }
+]
+
+
+/*const cityGeographiaData = j */
+
+async function getWeather(latitude, longitude) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    return data;
+}
+
+tehranButton.addEventListener("click",async function () {
+  citysearch.value = "تهران";
+  const weather = await getWeather(Geographia[0].latitude, Geographia[0].longitude);
+  console.log(weather.current.weather_code);
+console.log(weatherCode(weather.current.weather_code));
+  console.log(weather)
+  const currentWeather = {
+    temperatur: weather.current.temperature_2m,
+    minimum: weather.daily.temperature_2m_min[0],
+    maximum: weather.daily.temperature_2m_max[0],
+    description: weatherCode(weather.current.weather_code).description,
+    icon: weatherCode(weather.current.weather_code).icon
+  };
+  
+  renderCurrent(currentWeather);
+});
 
 /*------------------------------------------*/
 
@@ -182,3 +245,4 @@ function renderCurrent (data) {
 }
 
 renderCurrent(tehranWeather);
+
