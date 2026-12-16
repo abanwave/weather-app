@@ -208,21 +208,20 @@ async function getWeather(latitude, longitude) {
 
 tehranButton.addEventListener("click",async function () {
   citysearch.value = "تهران";
-  const weather = await getWeather(Geographia[0].latitude, Geographia[0].longitude);
-  console.log(weather.current.weather_code);
-console.log(weatherCode(weather.current.weather_code));
-  console.log(weather)
-  const currentWeather = {
+  const weather = await getWeather(Geographia[0].latitude, Geographia[0].longitude);  console.log(weather)
+  const readyWeather = currentWeather(weather);
+  renderCurrent(readyWeather);
+});
+function currentWeather(weather) {
+  const convertCurrent = {
     temperatur: weather.current.temperature_2m,
     minimum: weather.daily.temperature_2m_min[0],
     maximum: weather.daily.temperature_2m_max[0],
     description: weatherCode(weather.current.weather_code).description,
     icon: weatherCode(weather.current.weather_code).icon
   };
-  
-  renderCurrent(currentWeather);
-});
-
+  return convertCurrent;
+}
 /*------------------------------------------*/
 
 function renderCurrent (data) {
