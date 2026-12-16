@@ -207,14 +207,24 @@ async function getWeather(latitude, longitude) {
 
     return data;
 }
+/*---------loadCity-------*/  
+async function loadWeather(city) {
+  console.log("Selected city:", city.name);
+    citysearch.value = city.name;
+    const weather = await getWeather(city.latitude, city.longitude);
+    const readyWeather = currentWeather(weather);
+    const readyForecat = forecastWeather(weather);
+    renderForecast(readyForecat);
+    renderCurrent(readyWeather);
+    console.log(weather)
+}
+/*-----------------------*/  
 
-tehranButton.addEventListener("click",async function () {
-  citysearch.value = "تهران";
-  const weather = await getWeather(Geographia[0].latitude, Geographia[0].longitude);  console.log(weather)
-  const readyWeather = currentWeather(weather);
-  const readyForecast = forecastWeather(weather)
-  renderForecast(readyForecast);
-  renderCurrent(readyWeather);
+tehranButton.addEventListener("click", function () {
+    loadWeather(Geographia[0]);
+});
+shirazButton.addEventListener("click", function () {
+    loadWeather(Geographia[1]);
 });
 /*---------convertCurrentWeather--------------*/  
 function currentWeather(weather) {
