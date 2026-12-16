@@ -184,11 +184,13 @@ function weatherCode(code) {
 const Geographia =[
   {
     city: "tehran",
+    name: "تهران",
     longitude: 51.39,
     latitude: 35.69,
   },
   {
     city: "shiraz",
+    name: "شیراز",
     longitude: 52.58,
     latitude: 29.59, 
   }
@@ -210,8 +212,11 @@ tehranButton.addEventListener("click",async function () {
   citysearch.value = "تهران";
   const weather = await getWeather(Geographia[0].latitude, Geographia[0].longitude);  console.log(weather)
   const readyWeather = currentWeather(weather);
+  const readyForecast = forecastWeather(weather)
+  renderForecast(readyForecast);
   renderCurrent(readyWeather);
 });
+/*---------convertCurrentWeather--------------*/  
 function currentWeather(weather) {
   const convertCurrent = {
     temperatur: weather.current.temperature_2m,
@@ -221,6 +226,25 @@ function currentWeather(weather) {
     icon: weatherCode(weather.current.weather_code).icon
   };
   return convertCurrent;
+}
+
+/*---------convertForecast--------------*/  
+function forecastWeather(weather) {
+    const convertForecast = [];
+
+    for (let i = 1 ; i<=6 ; i++ ){
+      const date = new Date(weather.daily.time[i] + "T00:00:00");
+      const day = date.toLocaleDateString("fa-IR", { weekday: "long" });
+      const item ={
+        minimum: weather.daily.temperature_2m_min[i],
+        maximum: weather.daily.temperature_2m_max[i],
+        description: weatherCode(weather.daily.weather_code[i]).description,
+        icon: weatherCode(weather.daily.weather_code[i]).icon,
+        day: day
+      }
+      convertForecast.push(item);
+    }
+    return convertForecast;
 }
 /*------------------------------------------*/
 
