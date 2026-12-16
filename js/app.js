@@ -209,20 +209,33 @@ async function getWeather(latitude, longitude) {
 }
 /*---------loadCity-------*/  
 async function loadWeather(city) {
-  console.log("Selected city:", city.name);
-    citysearch.value = city.name;
     const loading = document.querySelector("#loading");
     const weathercontent= document.querySelector(".weather-app__content");
-    loading.hidden = false;
-    weathercontent.hidden = true;
-    const weather = await getWeather(city.latitude, city.longitude);
-    loading.hidden = true;
-    weathercontent.hidden = false;
-    const readyWeather = currentWeather(weather);
-    const readyForecat = forecastWeather(weather);
-    renderForecast(readyForecat);
-    renderCurrent(readyWeather);
-    console.log(weather)
+
+
+}
+async function loadWeather(city) {
+    const loading = document.querySelector("#loading");
+    const weathercontent = document.querySelector(".weather-app__content");
+    const errorMessage = document.querySelector("#error-message");
+    try {
+      errorMessage.hidden = true;
+      citysearch.value = city.name;
+      loading.hidden = false;
+      weathercontent.hidden = true;
+      const weather = await getWeather(city.latitude, city.longitude);
+      loading.hidden = true;
+      weathercontent.hidden = false;
+      const readyWeather = currentWeather(weather);
+      const readyForecat = forecastWeather(weather);
+      renderForecast(readyForecat);
+      renderCurrent(readyWeather);
+      console.log(weather)
+    } catch (error) {
+      loading.hidden = true;
+      errorMessage.hidden = false;
+      console.log(error);
+    }
 }
 /*-----------------------*/  
 
