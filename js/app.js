@@ -201,8 +201,8 @@ const Geographia =[
 
 async function getWeather(latitude, longitude) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`;
-
     const response = await fetch(url);
+    console.log(response.ok);
     const data = await response.json();
 
     return data;
@@ -211,7 +211,13 @@ async function getWeather(latitude, longitude) {
 async function loadWeather(city) {
   console.log("Selected city:", city.name);
     citysearch.value = city.name;
+    const loading = document.querySelector("#loading");
+    const weathercontent= document.querySelector(".weather-app__content");
+    loading.hidden = false;
+    weathercontent.hidden = true;
     const weather = await getWeather(city.latitude, city.longitude);
+    loading.hidden = true;
+    weathercontent.hidden = false;
     const readyWeather = currentWeather(weather);
     const readyForecat = forecastWeather(weather);
     renderForecast(readyForecat);
