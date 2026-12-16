@@ -191,5 +191,4 @@ function renderCurrent (data) {
         document.querySelector("#max-temperature")
     maxElemnt.textContent = data.maximum.toLocaleString("fa-IR")
 }
-
-
+loadWeather(Geographia[0]);
