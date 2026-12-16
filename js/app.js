@@ -1,4 +1,13 @@
+const today = new Date();
 
+const persianDate = today.toLocaleDateString("fa-IR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+});
+const todayDate =
+   document.querySelector("#current-date-card")
+todayDate.textContent = persianDate
 /*--city selection and update current weather--*/
 const cityList = document.querySelector("#city-list");
 const  tehranButton = document.querySelector("#city-tehran")
@@ -202,7 +211,6 @@ const Geographia =[
 async function getWeather(latitude, longitude) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`;
     const response = await fetch(url);
-    console.log(response.ok);
     const data = await response.json();
 
     return data;
@@ -230,11 +238,9 @@ async function loadWeather(city) {
       const readyForecat = forecastWeather(weather);
       renderForecast(readyForecat);
       renderCurrent(readyWeather);
-      console.log(weather)
     } catch (error) {
       loading.hidden = true;
       errorMessage.hidden = false;
-      console.log(error);
     }
 }
 /*-----------------------*/  
