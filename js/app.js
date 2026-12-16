@@ -13,8 +13,10 @@ const cityList = document.querySelector("#city-list");
 const  tehranButton = document.querySelector("#city-tehran")
 const shirazButton = document.querySelector("#city-shiraz")
 const citysearch = document.querySelector("#city-search");
+const overlay = document.querySelector("#overlay");
 citysearch.addEventListener("click", function () {
   cityList.hidden = false;
+  overlay.hidden = false;
 });
 tehranButton.addEventListener("click", function () {
   citysearch.value = "تهران";
@@ -216,13 +218,10 @@ async function getWeather(latitude, longitude) {
     return data;
 }
 /*---------loadCity-------*/  
-async function loadWeather(city) {
-    const loading = document.querySelector("#loading");
-    const weathercontent= document.querySelector(".weather-app__content");
 
-
-}
 async function loadWeather(city) {
+    overlay.hidden = true;
+    cityList.hidden = true;  
     const loading = document.querySelector("#loading");
     const weathercontent = document.querySelector(".weather-app__content");
     const errorMessage = document.querySelector("#error-message");
@@ -243,6 +242,10 @@ async function loadWeather(city) {
       errorMessage.hidden = false;
     }
 }
+overlay.addEventListener("click", function () {
+    overlay.hidden = true;
+    cityList.hidden = true;
+});
 /*-----------------------*/  
 
 tehranButton.addEventListener("click", function () {
