@@ -18,128 +18,6 @@ citysearch.addEventListener("click", function () {
   cityList.hidden = false;
   overlay.hidden = false;
 });
-tehranButton.addEventListener("click", function () {
-  citysearch.value = "تهران";
-  renderCurrent(tehranWeather);
-  renderForecast(tehranForecast);
-  cityList.hidden = true;
-});
-shirazButton.addEventListener("click", function () {
-  citysearch.value = "شیراز";
-  renderCurrent(shirazWeather);
-  renderForecast(shirazForecast);
-  cityList.hidden = true;
-});
-const shirazWeather ={
-    temperatur: 24,
-    description: "نیمه‌ابری همراه باران",
-    minimum:18,
-    maximum:30,
-    icon:"./assets/Sun-cloud-mid-rain.svg"
-
-}
-
-const tehranWeather ={
-    temperatur: 19,
-    description: "نیمه‌ابری همراه تگرگ",
-    minimum:14,
-    maximum:25,
-    icon:"./assets/Sun-cloud-hailstone.svg"
-
-}
-
-/*--city Forecast update weather--*/
-const tehranForecast = [
-  {
-    day: "چهارشنبه",
-    icon: "./assets/Cloud-little-rain.svg",
-    description: "باران ریز",
-    minimum: 11,
-    maximum: 18
-  },
-  {
-    day: "پنج شنبه",
-    icon: "./assets/Cloud-mid-rain.svg",
-    description: "باران متوسط",
-    minimum: 10,
-    maximum: 15
-  },
-  {
-    day: "جمعه",
-    icon: "./assets/Cloud-3-zap.svg",
-    description: "رعد و برق",
-    minimum: 7,
-    maximum: 12
-  },
-  {
-    day: "شنبه",
-    icon: "./assets/Cloud-angled-rain.svg",
-    description: "باران مورب",
-    minimum: 5,
-    maximum: 9
-  },
-  {
-    day: "یکشنبه",
-    icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "نیمه ابری",
-    minimum: 11,
-    maximum: 14
-  },
-  {
-    day: "دوشنبه",
-    icon: "./assets/Sun-cloud-hailstone.svg",
-    description: "تگرگ",
-    minimum: 17,
-    maximum: 24
-  }
-];
-
-const shirazForecast = [
-  {
-    day: "چهارشنبه",
-    icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "نیمه ابری",
-    minimum: 15,
-    maximum: 28
-  },
-  {
-    day: "پنج شنبه",
-    icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "نیمه‌ابری همراه باران",
-    minimum: 16,
-    maximum: 29
-  },
-  {
-    day: "جمعه",
-    icon: "./assets/Cloud-little-rain.svg",
-    description: "باران ریز",
-    minimum: 14,
-    maximum: 26
-  },
-  {
-    day: "شنبه",
-    icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "نیمه‌ابری همراه باران",
-    minimum: 17,
-    maximum: 30
-  },
-  {
-    day: "یکشنبه",
-    icon: "./assets/Sun-cloud-mid-rain.svg",
-    description: "نیمه‌ابری همراه باران",
-    minimum: 18,
-    maximum: 31
-  },
-  {
-    day: "دوشنبه",
-    icon: "./assets/Cloud-angled-rain.svg",
-    description: "باران مورب",
-    minimum: 16,
-    maximum: 28
-  }
-];
-
-
 
 const forecastList = document.querySelector("#forecast-list");
 function renderForecast(forecast) {
@@ -167,7 +45,6 @@ for (const item of forecast) {
     row.append(minCell);
     
 } }
-renderForecast(tehranForecast);
 /*---------weater Description&Icon--------------*/  
 
 const weatherConditions = [
@@ -213,13 +90,17 @@ const Geographia =[
 async function getWeather(latitude, longitude) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=7`;
     const response = await fetch(url);
+    if (!response.ok) {
+    throw new Error("خطا در دریافت اطلاعات هوا");
+    }
     const data = await response.json();
 
     return data;
 }
 /*---------loadCity-------*/  
-
+let lastRequest = 0;
 async function loadWeather(city) {
+    const requestId = ++lastRequest;
     overlay.hidden = true;
     cityList.hidden = true;  
     const loading = document.querySelector("#loading");
@@ -231,13 +112,19 @@ async function loadWeather(city) {
       loading.hidden = false;
       weathercontent.hidden = true;
       const weather = await getWeather(city.latitude, city.longitude);
-      loading.hidden = true;
-      weathercontent.hidden = false;
+      if (requestId !== lastRequest) {
+          return;
+      }      
       const readyWeather = currentWeather(weather);
-      const readyForecat = forecastWeather(weather);
+      const readyForecat = forecastWeather(weather);     
       renderForecast(readyForecat);
       renderCurrent(readyWeather);
+      loading.hidden = true;
+      weathercontent.hidden = false;       
     } catch (error) {
+      if (requestId !== lastRequest) {
+          return;
+      }            
       loading.hidden = true;
       errorMessage.hidden = false;
     }
@@ -305,5 +192,4 @@ function renderCurrent (data) {
     maxElemnt.textContent = data.maximum.toLocaleString("fa-IR")
 }
 
-renderCurrent(tehranWeather);
 
