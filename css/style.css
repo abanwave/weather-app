@@ -185,7 +185,7 @@ body{
 
 .forecast__calendar-img{
     width: 24px;
-    height: 28;
+    height: 28px;
 }
 
 .forecast__table {
@@ -252,4 +252,51 @@ body{
     background-color: #33AEDF0D; 
     width: 100%;
     text-align: right;
+}
+#loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#loading img {
+    width: 100px;
+    height: 100px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+.weather-app__content[hidden] {
+    display: none;
+}
+
+#error-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    line-height: 2;
+    width: 90%;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10;
+}
+
+.city-selector {
+    z-index: 11;
 }
