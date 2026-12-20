@@ -12,12 +12,12 @@
         #33AADD 50%,
         #2DC8EA 100%
         );
-     --minimum-color: #D7F0FF;       
+    --minimum-color: #D7F0FF;       
     --color-card-background: rgba(255, 255, 255, 0.05);    --color-card-text: #FFFFFF;
     --image-background-waves: url("../assets/waves.png");
     --color-overlay: rgba(0, 0, 0, 0.6);
     --color-hover: #33AEDF0D;
-    --color-location: #33AEDF;
+    --image-location: url("../assets/location-day.svg");
     /*typography*/
     --font-main: "Vazirmatn" , sans-serif;
     --font-weight-title: 700;
@@ -45,6 +45,7 @@
     --color-overlay: rgba(38, 38, 38, 0.6);
     --color-hover: #124AAE0D;
     --color-location: #124AAE;
+    --image-location: url("../assets/location-night.svg");
 }
 body{
     margin: 0;
@@ -237,10 +238,15 @@ body{
   position: relative;
 }
 
-.fa-location-dot{
+.city-location-icon {
+    display: inline-block;
     width: 24px;
     height: 24px;
-    color: var(--color-location);
+    background-image: var(--image-location);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    vertical-align: middle;
 }
 
 .city-list-class{
