@@ -55,8 +55,6 @@ body{
 
 .weather-app__content{
     display: flex;
-    justify-content:space-between;
-    gap: 60px;    
 }
 
 .current-weather{
@@ -299,4 +297,92 @@ body{
 
 .city-selector {
     z-index: 11;
+}
+
+/* ========== Responsive ========== */
+/* ========== Tablet ========== */
+
+@media (max-width: 1024px) {
+    .main {
+        margin: 40px 24px;
+        gap: 40px;
+    }
+
+    .weather-app__content {
+        gap: var(--space-second);
+    }
+
+    .forecast__card {
+        padding: 20px 16px;
+    }
+    .current-weather {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .forecast {
+        flex: 2;
+        min-width: 0;
+    }
+}
+/* ========== Mobile ========== */
+
+@media (max-width: 768px) {
+    .weather-app__content {
+        flex-direction: column;
+    }
+
+    .current-weather,
+    .forecast {
+        width: 100%;
+    }
+    .weather-app__content,
+    .weather-toolbar {
+        flex-direction: column;
+    }
+
+    .current-weather,
+    .forecast {
+        width: 100%;
+    }
+
+    .weather-toolbar {
+        align-items: center;
+        gap: var(--space-second);
+    }
+    .city-selector,
+    .city-selector__field {
+        width: 100%;
+    }
+    .forecast__table td {
+        font-size: 14px;
+    }
+
+    .forecast__cloud-img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .forecast__table td:nth-child(2) {
+        width: 36px;
+    }    
+}
+@media (max-width: 400px) {
+    .main {
+        margin-inline: 12px;
+    }
+
+    .forecast__card {
+        padding-inline: 8px;
+    }
+    .forecast__title {
+        white-space: nowrap;
+    }
+    .forecast__table td {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+    .forecast__table {
+    table-layout: fixed;
+}
 }
