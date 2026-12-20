@@ -6,7 +6,7 @@
 
 :root {
     /*color*/
-    --gradient-day: linear-gradient(
+    --gradient: linear-gradient(
         180deg,
         #0B7DA1 0%,
         #33AADD 50%,
@@ -14,7 +14,10 @@
         );
      --minimum-color: #D7F0FF;       
     --color-card-background: rgba(255, 255, 255, 0.05);    --color-card-text: #FFFFFF;
-    --image-background-waves-day: url("../assets/waves.png");
+    --image-background-waves: url("../assets/waves.png");
+    --color-overlay: rgba(0, 0, 0, 0.6);
+    --color-hover: #33AEDF0D;
+    --color-location: #33AEDF;
     /*typography*/
     --font-main: "Vazirmatn" , sans-serif;
     --font-weight-title: 700;
@@ -30,7 +33,19 @@
     --radius-medium: 16px;
 }
 
+:root.night {
+    --gradient: linear-gradient(
+        180deg,
+        #08244F 0%,
+        #134CB5 47.4%,
+        #0B42AB 100%
+    );
 
+    --image-background-waves: url("../assets/waves-night.svg");
+    --color-overlay: rgba(38, 38, 38, 0.6);
+    --color-hover: #124AAE0D;
+    --color-location: #124AAE;
+}
 body{
     margin: 0;
     padding: 0;
@@ -91,8 +106,8 @@ body{
 
 .weather-app{
     background-image:
-    var(--image-background-waves-day),
-    var(--gradient-day);
+    var(--image-background-waves),
+    var(--gradient);
     background-repeat: no-repeat;
     background-position: center bottom;
     background-size: 100% auto, cover;
@@ -225,6 +240,7 @@ body{
 .fa-location-dot{
     width: 24px;
     height: 24px;
+    color: var(--color-location);
 }
 
 .city-list-class{
@@ -247,7 +263,7 @@ body{
 }
 
 .city-list-class button:hover {
-    background-color: #33AEDF0D; 
+    background-color: var(--color-hover); 
     width: 100%;
     text-align: right;
 }
@@ -288,10 +304,10 @@ body{
     width: 90%;
 }
 
-#overlay {
+.overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: var(--color-overlay);
     z-index: 10;
 }
 
