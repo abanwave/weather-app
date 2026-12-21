@@ -58,6 +58,7 @@ body{
 
 .main{
     max-width: 1440px;
+    width: calc(100% - 116px);
     margin: 68px auto ;
     display: flex;
     flex-direction: column;
@@ -117,6 +118,7 @@ body{
     min-height: 100vh;
     display: flow-root;
 }
+
 
 #weather-description {
     font-size: 20px;
@@ -325,6 +327,7 @@ body{
     .main {
         margin: 40px 24px;
         gap: 40px;
+        width: auto;
     }
 
     .weather-app__content {
