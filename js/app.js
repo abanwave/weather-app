@@ -1,13 +1,17 @@
-const today = new Date();
-
-const persianDate = today.toLocaleDateString("fa-IR", {
+function updateDate(){
+    const today = new Date();
+    const persianDate = formatter.format(today);
+    const todayDate =
+    document.querySelector("#current-date-card")
+    todayDate.textContent = persianDate  
+}
+const formatter = new Intl.DateTimeFormat("fa-IR", {
+    calendar: "persian",
     weekday: "long",
     day: "numeric",
     month: "long"
 });
-const todayDate =
-   document.querySelector("#current-date-card")
-todayDate.textContent = persianDate
+
 /*--city selection and update current weather--*/
 const cityList = document.querySelector("#city-list");
 const  tehranButton = document.querySelector("#city-tehran")
@@ -171,6 +175,39 @@ function forecastWeather(weather) {
     }
     return convertForecast;
 }
+/*-------------updateThemeByTime------------*/
+function changTheme(hour) {
+    if (hour >= 6 && hour < 18) {
+        return "day";
+    } else {
+        return "night";
+    }
+}
+
+function updateTheme() {
+    const themeTime = new Date().getHours();
+    const theme = changTheme(themeTime);
+
+    if (theme === "night") {
+        document.documentElement.classList.add("night");
+    } else {
+        document.documentElement.classList.remove("night");
+    }
+}
+
+
+/*----------------SetInterval----------------*/
+function scheduleUpdates() {
+    updateTheme();
+    updateDate();
+
+    setInterval(function () {
+        updateTheme();
+        updateDate();
+    }, 30000);
+}
+
+scheduleUpdates();
 /*------------------------------------------*/
 
 function renderCurrent (data) {
@@ -192,3 +229,4 @@ function renderCurrent (data) {
     maxElemnt.textContent = data.maximum.toLocaleString("fa-IR")
 }
 loadWeather(Geographia[0]);
+updateDate()
