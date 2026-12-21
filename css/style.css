@@ -58,7 +58,7 @@ body{
 
 .main{
     max-width: 1440px;
-    margin: 68px 58px ;
+    margin: 68px auto ;
     display: flex;
     flex-direction: column;
     gap: 80px;
@@ -67,6 +67,8 @@ body{
 .weather-toolbar{
     display: flex;
     justify-content: space-between;
+    min-height: 50px;
+    max-width: 1264px;
 }
 
 .weather-app__content{
@@ -114,11 +116,6 @@ body{
     background-size: 100% auto, cover;
     min-height: 100vh;
     display: flow-root;
-}
-
-
-.weather-toolbar {
-    min-height: 50px;
 }
 
 #weather-description {
