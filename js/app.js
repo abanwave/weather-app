@@ -50,7 +50,7 @@ for (const item of forecast) {
     
 } }
 /*---------weater Description&Icon--------------*/  
-
+/*
 const weatherConditions = [
     { codes: [0, 1, 2], description: "صاف تا نیمه‌ابری", icon: "./assets/Sun-cloud-mid-rain.svg" },
 
@@ -65,8 +65,58 @@ const weatherConditions = [
     { codes: [95, 97], description: "رعد و برق", icon: "./assets/Cloud-3-zap.svg" },
 
     { codes: [96, 99], description: "رعد و برق همراه تگرگ", icon: "./assets/Sun-cloud-hailstone.svg" }
-];
+];*/
+const weatherConditions = [
+    { codes: [0, 1], description: "آسمان صاف", icon: "clear-sky-0", shared: false },
 
+    { codes: [2], description: "نیمه‌ابری", icon: "partly-cloudy-2", shared: false },
+
+    { codes: [3], description: "کاملاً ابری", icon: "overcast-3", shared: true },
+
+    { codes: [45, 48], description: "مه‌آلود", icon: "overcast-3", shared: true },
+
+    { codes: [51, 53, 55], description: "نم‌باران", icon: "drizzle-light-rain-51-61", shared: false },
+
+    { codes: [56, 57], description: "نم‌باران یخ‌زن", icon: "drizzle-light-rain-51-61", shared: false },
+
+    { codes: [61, 80], description: "باران سبک", icon: "slanting-rain-61", shared: false },
+
+    { codes: [63, 81], description: "باران متوسط", icon: "moderate-rain-63", shared: false },
+
+    { codes: [65, 82], description: "باران شدید", icon: "heavy-rain-65", shared: false },
+
+    { codes: [66], description: "باران یخ‌زن سبک", icon: "slanting-rain-61", shared: false },
+
+    { codes: [67], description: "باران یخ‌زن شدید", icon: "heavy-rain-65", shared: false },
+
+    { codes: [71, 85], description: "برف سبک", icon: "light-snowfall-71", shared: false },
+
+    { codes: [73], description: "برف متوسط", icon: "moderate-snowfall-73", shared: false },
+
+    { codes: [75, 86], description: "برف شدید", icon: "heavy-snowfall-75", shared: true },
+
+    { codes: [77], description: "دانه‌های برف", icon: "snow-grains-77", shared: false },
+
+    { codes: [95], description: "رعدوبرق", icon: "thunderstorm-95", shared: false },
+
+    { codes: [97], description: "رعدوبرق شدید", icon: "heavy-thunderstorm-97", shared: true },
+
+    { codes: [96, 99], description: "رعدوبرق همراه با تگرگ", icon: "hail-unmapped", shared: false }
+];
+function getWeatherIcon(condition) {
+    const hour = new Date().getHours();
+    const theme = changTheme(hour);
+
+    let prefix;
+
+    if (condition.shared) {
+        prefix = "shared";
+    } else {
+        prefix = theme;
+    }
+
+    return `./assets/weather/${prefix}-${condition.icon}.svg`;
+}
 function weatherCode(code) {
     return weatherConditions.find(item => item.codes.includes(code)) 
         ?? weatherConditions[1];
@@ -103,6 +153,7 @@ async function getWeather(latitude, longitude) {
 }
 /*---------loadCity-------*/  
 let lastRequest = 0;
+let lastWeather = null;
 async function loadWeather(city) {
     const requestId = ++lastRequest;
     overlay.hidden = true;
@@ -113,12 +164,14 @@ async function loadWeather(city) {
     try {
       errorMessage.hidden = true;
       citysearch.value = city.name;
+      localStorage.setItem("selectedCity",city.city)
       loading.hidden = false;
       weathercontent.hidden = true;
       const weather = await getWeather(city.latitude, city.longitude);
       if (requestId !== lastRequest) {
           return;
-      }      
+      }   
+      lastWeather = weather;               
       const readyWeather = currentWeather(weather);
       const readyForecat = forecastWeather(weather);     
       renderForecast(readyForecat);
@@ -152,8 +205,8 @@ function currentWeather(weather) {
     minimum: weather.daily.temperature_2m_min[0],
     maximum: weather.daily.temperature_2m_max[0],
     description: weatherCode(weather.current.weather_code).description,
-    icon: weatherCode(weather.current.weather_code).icon
-  };
+    icon: getWeatherIcon(weatherCode(weather.current.weather_code))
+};
   return convertCurrent;
 }
 
@@ -168,7 +221,7 @@ function forecastWeather(weather) {
         minimum: weather.daily.temperature_2m_min[i],
         maximum: weather.daily.temperature_2m_max[i],
         description: weatherCode(weather.daily.weather_code[i]).description,
-        icon: weatherCode(weather.daily.weather_code[i]).icon,
+        icon: getWeatherIcon(weatherCode(weather.daily.weather_code[i])),
         day: day
       }
       convertForecast.push(item);
@@ -188,10 +241,18 @@ function updateTheme() {
     const themeTime = new Date().getHours();
     const theme = changTheme(themeTime);
 
+    const wasNight = document.documentElement.classList.contains("night");
+    const isNight = theme === "night";
+
     if (theme === "night") {
         document.documentElement.classList.add("night");
     } else {
         document.documentElement.classList.remove("night");
+    }
+
+    if (wasNight !== isNight && lastWeather !== null) {
+        renderCurrent(currentWeather(lastWeather));
+        renderForecast(forecastWeather(lastWeather));
     }
 }
 
@@ -228,5 +289,9 @@ function renderCurrent (data) {
         document.querySelector("#max-temperature")
     maxElemnt.textContent = data.maximum.toLocaleString("fa-IR")
 }
-loadWeather(Geographia[0]);
-updateDate()
+const savedCity = localStorage.getItem("selectedCity");
+
+const selectedCity = Geographia.find(item => item.city === savedCity)
+    ?? Geographia[0];
+
+loadWeather(selectedCity);
